@@ -1,26 +1,77 @@
 @import "tailwindcss";
 
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  --background: #f6f8fa;
+  --foreground: #1e2a32;
+  --muted: #6f7f88;
+
+  --surface: rgba(255, 255, 255, 0.62);
+  --surface-strong: #fbfdff;
+  --surface-border: rgba(126, 231, 225, 0.34);
+
+  --accent: #7ee7e1;
+  --accent-strong: #4fc9c3;
+  --accent2: #7b9791;
+  --accent-soft: rgba(126, 231, 225, 0.24);
+
+  --warm-glow: rgba(255, 217, 160, 0.32);
+  --cool-glow: rgba(155, 231, 255, 0.42);
+
+  --font-sans-app: var(--font-body);
+  --font-heading-app: var(--font-heading);
 }
 
 @theme inline {
   --color-background: var(--background);
   --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+  --color-muted: var(--muted);
+  --font-sans: var(--font-sans-app);
+  --font-mono: var(--font-mono-app);
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+* {
+  box-sizing: border-box;
+}
+
+html {
+  background: var(--background);
+  color: var(--foreground);
+  scroll-behavior: smooth;
 }
 
 body {
-  background: var(--background);
+  min-height: 100vh;
+  background:
+    radial-gradient(circle at 18% 8%, var(--cool-glow), transparent 30%),
+    radial-gradient(circle at 86% 10%, rgba(182, 163, 255, 0.2), transparent 28%),
+    radial-gradient(circle at 50% 0%, var(--warm-glow), transparent 34%),
+    linear-gradient(180deg, #fafdff 0%, #f6f8fa 48%, #edf6f8 100%);
   color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  font-family: var(--font-sans-app);
+}
+
+h1,
+h2,
+h3,
+.heading {
+  font-family: var(--font-heading-app);
+  letter-spacing: -0.04em;
+}
+
+::selection {
+  background: var(--accent-soft);
+}
+
+a,
+button {
+  transition:
+    color 180ms ease,
+    border-color 180ms ease,
+    background-color 180ms ease,
+    opacity 180ms ease,
+    transform 180ms ease;
+}
+
+button {
+  cursor: pointer;
 }
