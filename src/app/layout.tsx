@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import "./globals.css";
+import { Analytics } from "@vercel/analytics/next";
 
 export const metadata: Metadata = {
   title: "Aethr",
@@ -16,6 +17,7 @@ export default function RootLayout({
     <html lang="en" className="h-full antialiased `${spaceGrotesk.variable} ${manrope.variable}`">
       <body className="min-h-full flex flex-col bg-background text-foreground">
         {children}
+        <Analytics/>
       </body>
     </html>
   );

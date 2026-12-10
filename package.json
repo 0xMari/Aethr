@@ -11,6 +11,7 @@
     "test:api": "node --experimental-strip-types --test tests/planner-api.test.mjs tests/trip-format.test.mjs tests/calendar.test.mjs tests/session-searches.test.mjs"
   },
   "dependencies": {
+    "@vercel/analytics": "^2.0.1",
     "framer-motion": "^12.40.0",
     "next": "16.2.6",
     "react": "19.2.4",
