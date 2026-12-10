@@ -5,8 +5,8 @@ import { createSearchSession, EMPTY_SEARCH_SESSION } from "@/lib/session-searche
 
 export const searchSession = createSearchSession(() => typeof window === "undefined" ? undefined : window.sessionStorage);
 
-export function useSearchSession() {
-  const snapshot = useSyncExternalStore(searchSession.subscribe, searchSession.getSnapshot, () => EMPTY_SEARCH_SESSION);
-  useEffect(() => { searchSession.hydrate(); }, []);
+export function useSearchSession(session = searchSession) {
+  const snapshot = useSyncExternalStore(session.subscribe, session.getSnapshot, () => EMPTY_SEARCH_SESSION);
+  useEffect(() => { session.hydrate(); }, [session]);
   return snapshot;
 }

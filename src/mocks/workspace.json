@@ -1,0 +1,466 @@
+{
+  "request": {
+    "origin": "Milan",
+    "origin_city_id": "/m/0947l",
+    "origin_airport_code": "MXP",
+    "adults": 2,
+    "budget_eur": 1400,
+    "budget_flexibility_pct": 15,
+    "destination_pref": {
+      "mode": "open"
+    },
+    "time_pref": {
+      "mode": "exact_dates",
+      "start_date": "2027-05-10",
+      "end_date": "2027-05-14"
+    },
+    "vibe": {
+      "free_text": "Slow mornings, neighbourhood cafés and a little time by the water.",
+      "themes": [
+        "Food",
+        "Architecture",
+        "Local markets"
+      ],
+      "environments": [
+        "City",
+        "Coast"
+      ],
+      "pace": "slow"
+    }
+  },
+  "result": {
+    "proposals": [
+      {
+        "destination": {
+          "name": "Lisbon",
+          "country": "Portugal",
+          "reason": "Four nights in a quiet courtyard, with tiled streets and neighbourhood cafés at your doorstep.",
+          "caution": "Comfortable shoes are useful on the cobbled streets."
+        },
+        "period": {
+          "start": "2027-05-10",
+          "end": "2027-05-14",
+          "reason": "Four nights in your preferred travel window."
+        },
+        "total_price_eur": "800.00",
+        "flight": {
+          "origin": "Milan",
+          "destination": "Lisbon",
+          "airline": "Aethr Demo Air",
+          "price_eur": "320.00",
+          "stops": 0,
+          "outbound": {
+            "duration_minutes": 175,
+            "segments": [
+              {
+                "departure_airport": "MXP",
+                "arrival_airport": "LIS",
+                "departure_local": "2027-05-10T10:00:00",
+                "arrival_local": "2027-05-10T11:55:00",
+                "airline": "Aethr Demo Air",
+                "flight_number": "AD101"
+              }
+            ]
+          },
+          "inbound": {
+            "duration_minutes": 175,
+            "segments": [
+              {
+                "departure_airport": "LIS",
+                "arrival_airport": "MXP",
+                "departure_local": "2027-05-14T16:00:00",
+                "arrival_local": "2027-05-14T19:55:00",
+                "airline": "Aethr Demo Air",
+                "flight_number": "AD102"
+              }
+            ]
+          },
+          "redirect": {
+            "url": "https://example.com/flights",
+            "label": "Explore flights",
+            "kind": "search"
+          }
+        },
+        "hotel": {
+          "name": "Casa do Pátio — mock stay",
+          "nights": 4,
+          "total_price_eur": "480.00",
+          "nightly_price_eur": "120.00",
+          "rating": 4.3,
+          "redirect": {
+            "url": "https://example.com/stay",
+            "label": "Explore this stay",
+            "kind": "hotel_search"
+          },
+          "vibe_match_status": "not_verified",
+          "details": {
+            "description": "Four nights in a quiet courtyard, with tiled streets and neighbourhood cafés at your doorstep. This is a fictional property for layout previews.",
+            "address": "Travessa do Pátio 12, Alfama, Lisbon",
+            "stars": 3,
+            "reviews": 182,
+            "check_in_time": "15:00",
+            "check_out_time": "11:00",
+            "amenities": [
+              "Wi-Fi",
+              "Courtyard garden",
+              "Breakfast available",
+              "Air conditioning"
+            ],
+            "essential_info": [
+              "City tax is paid at the property.",
+              "Prices shown are fictional and cover two adults."
+            ]
+          }
+        },
+        "selection_profiles": [
+          "cheapest"
+        ],
+        "summary": {
+          "proposal_id": "mock-0",
+          "title": "A slower kind of city break",
+          "advantage": "Four nights in a quiet courtyard, with tiled streets and neighbourhood cafés at your doorstep.",
+          "tradeoff": "The hillside location means a few steep walks home."
+        },
+        "recommendations": [
+          "Keep one afternoon free for a neighbourhood walk.",
+          "Try the local market before the lunchtime rush."
+        ],
+        "comparison": {
+          "proposal_id": "mock-0",
+          "reference_id": "mock-0",
+          "extra_price_eur": "0.00",
+          "stops_delta": 0,
+          "duration_delta_minutes": 0,
+          "early_departures_delta": 0
+        },
+        "travel_context": {
+          "warnings": [
+            "Check baggage allowances before booking."
+          ],
+          "rationale": "Daytime flights leave room for an unhurried arrival and a final morning in the city.",
+          "alternatives": [
+            {
+              "start": "2027-05-17",
+              "end": "2027-05-21",
+              "reason": "An alternative week to explore if your dates are flexible."
+            }
+          ],
+          "alternatives_status": "suggestions_only"
+        }
+      },
+      {
+        "destination": {
+          "name": "Valencia",
+          "country": "Spain",
+          "reason": "A small garden hotel between the old town and the beach, with easy daytime flights.",
+          "caution": null
+        },
+        "period": {
+          "start": "2027-05-10",
+          "end": "2027-05-14",
+          "reason": "Four nights in your preferred travel window."
+        },
+        "total_price_eur": "980.00",
+        "flight": {
+          "origin": "Milan",
+          "destination": "Valencia",
+          "airline": "Aethr Demo Air",
+          "price_eur": "380.00",
+          "stops": 0,
+          "outbound": {
+            "duration_minutes": 120,
+            "segments": [
+              {
+                "departure_airport": "MXP",
+                "arrival_airport": "VLC",
+                "departure_local": "2027-05-10T10:00:00",
+                "arrival_local": "2027-05-10T12:00:00",
+                "airline": "Aethr Demo Air",
+                "flight_number": "AD201"
+              }
+            ]
+          },
+          "inbound": {
+            "duration_minutes": 120,
+            "segments": [
+              {
+                "departure_airport": "VLC",
+                "arrival_airport": "MXP",
+                "departure_local": "2027-05-14T16:00:00",
+                "arrival_local": "2027-05-14T18:00:00",
+                "airline": "Aethr Demo Air",
+                "flight_number": "AD202"
+              }
+            ]
+          },
+          "redirect": {
+            "url": "https://example.com/flights",
+            "label": "Explore flights",
+            "kind": "search"
+          }
+        },
+        "hotel": {
+          "name": "Jardín del Mar — mock stay",
+          "nights": 4,
+          "total_price_eur": "600.00",
+          "nightly_price_eur": "150.00",
+          "rating": 4.6,
+          "redirect": {
+            "url": "https://example.com/stay",
+            "label": "Explore this stay",
+            "kind": "hotel_search"
+          },
+          "vibe_match_status": "not_verified",
+          "details": {
+            "description": "A small garden hotel between the old town and the beach, with easy daytime flights. This is a fictional property for layout previews.",
+            "address": "Carrer del Jardí 8, Valencia",
+            "stars": 4,
+            "reviews": 428,
+            "check_in_time": "15:00",
+            "check_out_time": "11:00",
+            "amenities": [
+              "Wi-Fi",
+              "Rooftop terrace",
+              "Bike rental",
+              "Breakfast included",
+              "Garden"
+            ],
+            "essential_info": [
+              "City tax is paid at the property.",
+              "Prices shown are fictional and cover two adults."
+            ]
+          }
+        },
+        "selection_profiles": [
+          "balanced"
+        ],
+        "summary": {
+          "proposal_id": "mock-1",
+          "title": "City mornings. Sea afternoons.",
+          "advantage": "A small garden hotel between the old town and the beach, with easy daytime flights.",
+          "tradeoff": "The beach is a tram ride away rather than a short walk."
+        },
+        "recommendations": [
+          "Keep one afternoon free for a neighbourhood walk.",
+          "Try the local market before the lunchtime rush."
+        ],
+        "comparison": {
+          "proposal_id": "mock-1",
+          "reference_id": "mock-0",
+          "extra_price_eur": "180.00",
+          "stops_delta": 0,
+          "duration_delta_minutes": -110,
+          "early_departures_delta": 0
+        },
+        "travel_context": {
+          "warnings": [
+            "Check baggage allowances before booking."
+          ],
+          "rationale": "Daytime flights leave room for an unhurried arrival and a final morning in the city.",
+          "alternatives": [
+            {
+              "start": "2027-05-17",
+              "end": "2027-05-21",
+              "reason": "An alternative week to explore if your dates are flexible."
+            }
+          ],
+          "alternatives_status": "suggestions_only"
+        }
+      },
+      {
+        "destination": {
+          "name": "Porto",
+          "country": "Portugal",
+          "reason": "A bright riverside room, relaxed departure times and a little more comfort throughout.",
+          "caution": null
+        },
+        "period": {
+          "start": "2027-05-10",
+          "end": "2027-05-14",
+          "reason": "Four nights in your preferred travel window."
+        },
+        "total_price_eur": "1180.00",
+        "flight": {
+          "origin": "Milan",
+          "destination": "Porto",
+          "airline": "Aethr Demo Air",
+          "price_eur": "420.00",
+          "stops": 0,
+          "outbound": {
+            "duration_minutes": 165,
+            "segments": [
+              {
+                "departure_airport": "MXP",
+                "arrival_airport": "OPO",
+                "departure_local": "2027-05-10T10:00:00",
+                "arrival_local": "2027-05-10T11:45:00",
+                "airline": "Aethr Demo Air",
+                "flight_number": "AD301"
+              }
+            ]
+          },
+          "inbound": {
+            "duration_minutes": 165,
+            "segments": [
+              {
+                "departure_airport": "OPO",
+                "arrival_airport": "MXP",
+                "departure_local": "2027-05-14T16:00:00",
+                "arrival_local": "2027-05-14T19:45:00",
+                "airline": "Aethr Demo Air",
+                "flight_number": "AD302"
+              }
+            ]
+          },
+          "redirect": {
+            "url": "https://example.com/flights",
+            "label": "Explore flights",
+            "kind": "search"
+          }
+        },
+        "hotel": {
+          "name": "Ribeira House — mock stay",
+          "nights": 4,
+          "total_price_eur": "760.00",
+          "nightly_price_eur": "190.00",
+          "rating": 4.8,
+          "redirect": {
+            "url": "https://example.com/stay",
+            "label": "Explore this stay",
+            "kind": "hotel_search"
+          },
+          "vibe_match_status": "not_verified",
+          "details": {
+            "description": "A bright riverside room, relaxed departure times and a little more comfort throughout. This is a fictional property for layout previews.",
+            "address": "Rua da Ribeira 24, Porto",
+            "stars": 4,
+            "reviews": 96,
+            "check_in_time": "15:00",
+            "check_out_time": "11:00",
+            "amenities": [
+              "Wi-Fi",
+              "River view",
+              "Breakfast included",
+              "Airport transfer",
+              "24-hour reception"
+            ],
+            "essential_info": [
+              "City tax is paid at the property.",
+              "Prices shown are fictional and cover two adults."
+            ]
+          }
+        },
+        "selection_profiles": [
+          "comfortable"
+        ],
+        "summary": {
+          "proposal_id": "mock-2",
+          "title": "A room above the river",
+          "advantage": "A bright riverside room, relaxed departure times and a little more comfort throughout.",
+          "tradeoff": "The central setting can be lively in the evenings."
+        },
+        "recommendations": [
+          "Keep one afternoon free for a neighbourhood walk.",
+          "Try the local market before the lunchtime rush."
+        ],
+        "comparison": {
+          "proposal_id": "mock-2",
+          "reference_id": "mock-0",
+          "extra_price_eur": "380.00",
+          "stops_delta": 0,
+          "duration_delta_minutes": -20,
+          "early_departures_delta": 0
+        },
+        "travel_context": {
+          "warnings": [
+            "Check baggage allowances before booking."
+          ],
+          "rationale": "Daytime flights leave room for an unhurried arrival and a final morning in the city.",
+          "alternatives": [
+            {
+              "start": "2027-05-17",
+              "end": "2027-05-21",
+              "reason": "An alternative week to explore if your dates are flexible."
+            }
+          ],
+          "alternatives_status": "suggestions_only"
+        }
+      }
+    ],
+    "search_status": "complete",
+    "search_issues": [],
+    "summary_status": "generated"
+  },
+  "locations": [
+    {
+      "name": "Milan",
+      "city_id": "/m/0947l",
+      "description": "Italy",
+      "transport_locations": [
+        {
+          "id": "MXP",
+          "name": "MXP Airport"
+        }
+      ]
+    },
+    {
+      "name": "Rome",
+      "city_id": "/m/06c62",
+      "description": "Italy",
+      "transport_locations": [
+        {
+          "id": "FCO",
+          "name": "FCO Airport"
+        }
+      ]
+    },
+    {
+      "name": "Lisbon",
+      "city_id": "/m/04llb",
+      "description": "Portugal",
+      "transport_locations": [
+        {
+          "id": "LIS",
+          "name": "LIS Airport"
+        }
+      ]
+    },
+    {
+      "name": "Valencia",
+      "city_id": "/m/0h3tv",
+      "description": "Spain",
+      "transport_locations": [
+        {
+          "id": "VLC",
+          "name": "VLC Airport"
+        }
+      ]
+    },
+    {
+      "name": "Porto",
+      "city_id": "/m/0p9m5",
+      "description": "Portugal",
+      "transport_locations": [
+        {
+          "id": "OPO",
+          "name": "OPO Airport"
+        }
+      ]
+    },
+    {
+      "name": "Paris",
+      "city_id": "/m/05qtj",
+      "description": "France",
+      "transport_locations": [
+        {
+          "id": "CDG",
+          "name": "CDG Airport"
+        }
+      ]
+    }
+  ],
+  "messages": {
+    "empty": "No flight and stay combination fits this budget. A little more flexibility could open up new possibilities.",
+    "error": "The flight provider is temporarily unavailable. Please try again in a moment."
+  }
+}

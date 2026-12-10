@@ -56,25 +56,41 @@ function PreferenceList({ name, label, defaultItems = [] }: { name: string; labe
   );
 }
 
-export function WorkspaceShell({ search = submitTrip, locations = searchLocations }: { search?: typeof submitTrip; locations?: typeof searchLocations } = {}) {
-  const { entries, ready: historyReady, storageIssue } = useSearchSession();
-  const [historyOpen, setHistoryOpen] = useState(false);
+export interface WorkspaceInitialState {
+  request?: TripRequest;
+  step?: number;
+  result?: SearchResult;
+  historyOpen?: boolean;
+  loading?: boolean;
+  emptyMessage?: string;
+  errorMessage?: string;
+}
+
+export function WorkspaceShell({ search = submitTrip, locations = searchLocations, session = searchSession, initial = {} }: {
+  search?: typeof submitTrip;
+  locations?: typeof searchLocations;
+  session?: typeof searchSession;
+  initial?: WorkspaceInitialState;
+} = {}) {
+  const { entries, ready: historyReady, storageIssue } = useSearchSession(session);
+  const draft = initial.request ? requestToDraft(initial.request) : {};
+  const [historyOpen, setHistoryOpen] = useState(initial.historyOpen ?? false);
   const [activeSearchId, setActiveSearchId] = useState<string | null>(null);
   const [cacheHit, setCacheHit] = useState(false);
   const [cacheWarning, setCacheWarning] = useState("");
-  const [initialDraft, setInitialDraft] = useState<Record<string, string>>({});
+  const [initialDraft, setInitialDraft] = useState<Record<string, string>>(draft);
   const [formRevision, setFormRevision] = useState(0);
   const historyButtonRef = useRef<HTMLButtonElement>(null);
-  const [step, setStep] = useState(0);
-  const [destinationMode, setDestinationMode] = useState<DestinationMode>("fixed");
-  const [timeMode, setTimeMode] = useState<TimeMode>("exact_dates");
-  const [showMore, setShowMore] = useState(false);
-  const [pace, setPace] = useState("");
-  const [brief, setBrief] = useState<Record<string, string>>({});
-  const [isSubmitting, setIsSubmitting] = useState(false);
-  const [submitError, setSubmitError] = useState("");
-  const [result, setResult] = useState<SearchResult | null>(null);
-  const [noResults, setNoResults] = useState("");
+  const [step, setStep] = useState(initial.step ?? 0);
+  const [destinationMode, setDestinationMode] = useState<DestinationMode>(initial.request?.destination_pref.mode ?? "fixed");
+  const [timeMode, setTimeMode] = useState<TimeMode>(initial.request?.time_pref.mode ?? "exact_dates");
+  const [showMore, setShowMore] = useState(!!(initial.request?.vibe?.themes.length || initial.request?.vibe?.environments.length));
+  const [pace, setPace] = useState(initial.request?.vibe?.pace ?? "");
+  const [brief, setBrief] = useState<Record<string, string>>(draft);
+  const [isSubmitting, setIsSubmitting] = useState(initial.loading ?? false);
+  const [submitError, setSubmitError] = useState(initial.errorMessage ?? "");
+  const [result, setResult] = useState<SearchResult | null>(initial.result ?? null);
+  const [noResults, setNoResults] = useState(initial.emptyMessage ?? "");
   const submittingRef = useRef(false);
   const formBodyRef = useRef<HTMLDivElement>(null);
   const formRef = useRef<HTMLFormElement>(null);
@@ -151,14 +167,14 @@ export function WorkspaceShell({ search = submitTrip, locations = searchLocation
     let request: TripRequest;
     try { request = buildTripRequest(data); }
     catch (error) { setSubmitError(error instanceof Error ? error.message : "Check your trip details."); return; }
-    const cached = searchSession.find(request);
+    const cached = session.find(request);
     if (cached) { restoreSearch(cached); return; }
     submittingRef.current = true;
     setIsSubmitting(true); setCacheHit(false); setActiveSearchId(null);
     try {
       const response = await search(request);
       setResult(response);
-      try { setActiveSearchId(searchSession.remember(request, { kind: "results", result: response }).id); }
+      try { setActiveSearchId(session.remember(request, { kind: "results", result: response }).id); }
       catch { setCacheWarning("These offers are available, but this search could not be saved in the session."); }
       formBodyRef.current?.scrollTo(0, 0);
     } catch (error) {
@@ -166,7 +182,7 @@ export function WorkspaceShell({ search = submitTrip, locations = searchLocation
         const details = error.details;
         if ((EMPTY_SEARCH_CODES as readonly string[]).includes(details.code)) {
           setNoResults(details.message);
-          try { setActiveSearchId(searchSession.remember(request, { kind: "empty", code: details.code, message: details.message }).id); }
+          try { setActiveSearchId(session.remember(request, { kind: "empty", code: details.code, message: details.message }).id); }
           catch { setCacheWarning("This search could not be saved in the session."); }
         } else setSubmitError([
           details.message || "The search could not be completed.",
@@ -347,9 +363,9 @@ export function WorkspaceShell({ search = submitTrip, locations = searchLocation
         {noResults && <PlannerEmpty message={noResults} onEdit={editCurrentBrief} />}
       </div>}
       {historyOpen && <SearchHistory entries={entries} storageIssue={storageIssue} activeId={activeSearchId}
-        onOpen={(entry) => restoreSearch(entry)} onEdit={(entry) => restoreSearch(entry, true)} onRemove={searchSession.remove} onNew={newSearch}
+        onOpen={(entry) => restoreSearch(entry)} onEdit={(entry) => restoreSearch(entry, true)} onRemove={session.remove} onNew={newSearch}
         onClose={() => { setHistoryOpen(false); requestAnimationFrame(() => historyButtonRef.current?.focus()); }} />}
-      <footer className={styles.bottomBar}><span>Thoughtful travel starts here.</span><span>Made for the way you wander.</span></footer>
+      <footer className={styles.bottomBar}><span></span><span>A small demo, a smaller budget. Free plans, a few limits, plenty of possibilities.</span></footer>
     </main>
   );
 }

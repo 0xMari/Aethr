@@ -125,7 +125,7 @@ export function PlannerResults({ result, origin, adults, onEdit }: { result: Sea
     <section className={styles.results} aria-label="Your travel possibilities">
       <nav className={styles.toolbar} aria-label="Results navigation">
         <button type="button" onClick={proposal ? () => setSelected(null) : onEdit}>← {proposal ? "All possibilities" : "Your brief"}</button>
-        <p><span>01 Brief complete</span><span className={styles.current}>02 {proposal ? "The details" : "Your possibilities"}</span></p>
+        {/* <p><span>01 Brief complete</span><span className={styles.current}>02 {proposal ? "The details" : "Your possibilities"}</span></p> */}
         <button type="button" onClick={onEdit}>Edit trip ↗</button>
       </nav>
       <div ref={scrollRef} className={styles.resultsScroll}>

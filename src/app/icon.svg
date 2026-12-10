@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="64" height="64" viewBox="0 0 64 64">
+  <title>Aethr</title>
+  <!-- Space Grotesk A outlined and thickened for favicon legibility. -->
+  <rect width="64" height="64" rx="14" fill="#eaf3f1"/>
+  <path fill="#1e2a32" stroke="#1e2a32" stroke-width="28" stroke-linejoin="round" transform="translate(12.263 54) scale(.062857 -.062857)" d="M28 0L257 700L371 700L600 0L533 0L473 186L155 186L95 0ZM173 244L455 244L320 662L308 662Z"/>
+</svg>
